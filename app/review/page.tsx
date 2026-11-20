@@ -102,13 +102,13 @@ export default function ReviewPage() {
   const total = cartTotal(cart)
 
   return (
-    <div className="relative min-h-screen px-4 py-12" style={{ backgroundColor: BG }}>
+    <div className="relative min-h-screen px-3 pb-10 pt-14 sm:px-4 sm:pt-12" style={{ backgroundColor: BG }}>
       <ExportOrdersButton />
       <HelpIcon />
 
-      <div className="relative z-10 mx-auto max-w-3xl rounded-lg bg-white p-8 shadow-lg">
+      <div className="relative z-10 mx-auto max-w-3xl rounded-lg bg-white p-5 shadow-lg sm:p-8">
         <div className="mb-6 text-center">
-          <h1 className="mb-2 text-3xl font-bold text-gray-900">Review Your Order</h1>
+          <h1 className="font-display mb-2 text-2xl font-bold text-gray-900 sm:text-3xl">Review Your Order</h1>
           <p className="text-gray-600">Confirm your gifts and shipping details before submitting</p>
         </div>
 

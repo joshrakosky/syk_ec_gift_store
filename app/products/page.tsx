@@ -10,6 +10,7 @@ import {
   fetchActiveProducts,
   formatCatalogPrice,
   formatPrice,
+  getMinPrice,
   getPriceForSize,
   getProductColor,
   getProductStyle,
@@ -48,6 +49,8 @@ export default function ProductsPage() {
   const [styleFilter, setStyleFilter] = useState<ProductStyle | ''>('')
   const [cart, setCartState] = useState<CartLine[]>([])
   const [showCart, setShowCart] = useState(false)
+  // Qty chosen in the product modal (reset to 1 each time a card opens).
+  const [addQty, setAddQty] = useState(1)
 
   useEffect(() => {
     if (!authReady) return
@@ -91,6 +94,7 @@ export default function ProductsPage() {
 
   const openProduct = (product: GiftProduct) => {
     setError('')
+    setAddQty(1)
     if (productRequiresColor(product) && !selections[product.id]?.color) {
       updateSelection(product.id, { color: product.available_colors![0].name })
     }
@@ -99,6 +103,7 @@ export default function ProductsPage() {
 
   const closeProduct = () => {
     setActiveId(null)
+    setAddQty(1)
     setError('')
   }
 
@@ -124,8 +129,12 @@ export default function ProductsPage() {
     }
 
     const unitPrice = getPriceForSize(activeProduct, needsSize ? current.size : undefined)
-    if (!canAfford(spent, unitPrice)) {
-      setError(`Adding this item would exceed your ${formatPrice(BUDGET)} budget.`)
+    const qty = Math.max(1, Math.floor(addQty) || 1)
+    const lineCost = Math.round(unitPrice * qty * 100) / 100
+    if (!canAfford(spent, lineCost)) {
+      setError(
+        `Adding ${qty} would exceed your ${formatPrice(BUDGET)} budget. Try a lower quantity.`
+      )
       return
     }
 
@@ -137,19 +146,15 @@ export default function ProductsPage() {
       size: needsSize ? current.size : undefined,
       color: needsColor ? current.color : undefined,
       unitPrice,
-      qty: 1,
+      qty,
     }
 
     const key = cartLineKey(line)
     const existing = cart.find((row) => cartLineKey(row) === key)
     let next: CartLine[]
     if (existing) {
-      if (!canAfford(spent, unitPrice)) {
-        setError(`Adding another would exceed your ${formatPrice(BUDGET)} budget.`)
-        return
-      }
       next = cart.map((row) =>
-        cartLineKey(row) === key ? { ...row, qty: row.qty + 1 } : row
+        cartLineKey(row) === key ? { ...row, qty: row.qty + qty } : row
       )
     } else {
       next = [...cart, line]
@@ -159,6 +164,24 @@ export default function ProductsPage() {
     setError('')
     closeProduct()
   }
+
+  /** Max units of the open product that still fit the remaining budget. */
+  const maxAffordableQty = (() => {
+    if (!activeProduct) return 1
+    const unitPrice = getPriceForSize(
+      activeProduct,
+      productRequiresSize(activeProduct) ? pick?.size : undefined
+    )
+    if (unitPrice <= 0) return 99
+    return Math.max(1, Math.floor(remaining / unitPrice + 0.001))
+  })()
+
+  // If size/price changes and qty no longer fits, pull it back down.
+  useEffect(() => {
+    if (activeId && addQty > maxAffordableQty) {
+      setAddQty(maxAffordableQty)
+    }
+  }, [activeId, addQty, maxAffordableQty])
 
   const updateQty = (key: string, qty: number) => {
     if (qty <= 0) {
@@ -188,16 +211,18 @@ export default function ProductsPage() {
     router.push('/shipping')
   }
 
+  // Only show items that still fit the remaining budget so shoppers can max spend easily.
   const visibleProducts = useMemo(() => {
     const query = search.trim().toLowerCase()
     return products.filter((product) => {
+      if (getMinPrice(product) > remaining + 0.001) return false
       if (styleFilter && getProductStyle(product) !== styleFilter) return false
       if (!query) return true
       const colorNames = (product.available_colors ?? []).map((color) => color.name).join(' ')
       const haystack = `${product.name} ${product.sku} ${colorNames}`.toLowerCase()
       return haystack.includes(query)
     })
-  }, [products, search, styleFilter])
+  }, [products, search, styleFilter, remaining])
 
   if (!authReady || !email) {
     return (
@@ -208,24 +233,29 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="relative min-h-screen px-4 py-10" style={{ backgroundColor: BG }}>
+    <div
+      className="relative min-h-screen px-3 pb-10 pt-14 sm:px-4 sm:pt-10"
+      style={{ backgroundColor: BG }}
+    >
       <ExportOrdersButton />
       <HelpIcon />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="mb-8 text-center">
-          <h1 className="font-display mb-2 text-3xl font-bold text-white md:text-4xl">Choose Your Gifts</h1>
-          <p className="text-white/80">
+        <div className="mb-6 text-center sm:mb-8">
+          <h1 className="font-display mb-2 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+            Choose Your Gifts
+          </h1>
+          <p className="text-sm text-white/80 sm:text-base">
             Select products within your {formatPrice(BUDGET)} budget
           </p>
         </div>
 
-        {/* Top nav — Back left / Continue right so shoppers always see them (mockup). */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        {/* Top nav — Back left / Continue right (full-width stack on phones). */}
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <button
             type="button"
             onClick={() => router.push('/instructions')}
-            className="rounded-md border border-white/40 px-5 py-2.5 font-medium !text-white hover:bg-white/10"
+            className="w-full rounded-md border border-white/40 px-4 py-2.5 font-medium !text-white hover:bg-white/10 sm:w-auto sm:px-5"
           >
             ← Back
           </button>
@@ -233,7 +263,7 @@ export default function ProductsPage() {
             type="button"
             onClick={handleContinue}
             disabled={cart.length === 0}
-            className="rounded-md px-5 py-2.5 font-medium !text-gray-900 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-md px-4 py-2.5 font-medium !text-gray-900 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-5"
             style={{ backgroundColor: ACCENT }}
           >
             Continue to shipping →
@@ -241,7 +271,7 @@ export default function ProductsPage() {
         </div>
 
         {/* Budget bar sits under the top nav actions */}
-        <div className="mb-6 rounded-lg bg-white/10 p-4 text-white backdrop-blur-sm">
+        <div className="mb-4 rounded-lg bg-white/10 p-3 text-white backdrop-blur-sm sm:mb-6 sm:p-4">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
             <span>
               Spent: <strong>{formatPrice(spent)}</strong>
@@ -269,20 +299,21 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
           <input
             id="product-search"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products..."
-            className="w-full rounded-md border border-gray-300 px-4 py-2 sm:max-w-xs"
+            className="w-full rounded-md border border-gray-300 px-4 py-3 sm:max-w-xs sm:py-2"
           />
-          <div className="flex flex-wrap gap-2">
+          {/* Horizontal scroll on narrow screens so category chips stay tappable. */}
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
             <button
               type="button"
               onClick={() => setStyleFilter('')}
-              className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+              className={`shrink-0 rounded-md px-3 py-2 text-sm font-medium ${
                 !styleFilter ? 'bg-[#ffb81c] !text-gray-900' : 'bg-white/10 !text-white'
               }`}
             >
@@ -293,7 +324,7 @@ export default function ProductsPage() {
                 key={style}
                 type="button"
                 onClick={() => setStyleFilter(style)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                className={`shrink-0 rounded-md px-3 py-2 text-sm font-medium ${
                   styleFilter === style ? 'bg-[#ffb81c] !text-gray-900' : 'bg-white/10 !text-white'
                 }`}
               >
@@ -306,16 +337,29 @@ export default function ProductsPage() {
         {loading && <p className="text-center text-white">Loading products...</p>}
         {loadError && <p className="text-center text-red-300">{loadError}</p>}
 
-        {!loading && !loadError && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {!loading && !loadError && visibleProducts.length === 0 && (
+          <div className="mb-4 rounded-lg bg-white p-8 text-center text-gray-700">
+            <p className="font-medium text-gray-900">
+              {remaining <= 0
+                ? 'Your budget is fully used — open the cart to review or continue to shipping.'
+                : 'No products fit your remaining budget or current filters.'}
+            </p>
+            <p className="mt-2 text-sm text-gray-600">
+              Remaining: {formatPrice(remaining)}
+            </p>
+          </div>
+        )}
+
+        {!loading && !loadError && visibleProducts.length > 0 && (
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {visibleProducts.map((product) => (
               <button
                 key={product.id}
                 type="button"
                 onClick={() => openProduct(product)}
-                className="group rounded-lg bg-white p-3 text-left shadow-lg transition-shadow duration-200 hover:shadow-[0_0_22px_rgba(255,184,28,0.55)] focus:outline-none focus:ring-4 focus:ring-[#ffb81c]"
+                className="group rounded-lg bg-white p-2 text-left shadow-lg transition-shadow duration-200 hover:shadow-[0_0_22px_rgba(255,184,28,0.55)] focus:outline-none focus:ring-4 focus:ring-[#ffb81c] sm:p-3"
               >
-                <h2 className="font-display mb-2 min-h-[2.5rem] text-sm font-bold leading-snug text-gray-900">
+                <h2 className="font-display mb-2 min-h-[2.5rem] text-xs font-bold leading-snug text-gray-900 sm:text-sm">
                   {product.name}
                 </h2>
                 {/* Square frame + contain so wide bags/duffels are not cropped off-card. */}
@@ -341,21 +385,28 @@ export default function ProductsPage() {
       {/* Product detail modal */}
       {activeProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
           onClick={closeProduct}
           style={{ backgroundColor: 'rgba(0,0,0,0.45)' }}
         >
           <div
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 shadow-xl"
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-4 shadow-xl sm:rounded-lg sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
-              <h2 className="text-xl font-bold text-gray-900">{activeProduct.name}</h2>
-              <button type="button" onClick={closeProduct} className="text-2xl text-gray-500" aria-label="Close">
+              <h2 className="font-display text-lg font-bold text-gray-900 sm:text-xl">
+                {activeProduct.name}
+              </h2>
+              <button
+                type="button"
+                onClick={closeProduct}
+                className="min-h-11 min-w-11 text-2xl leading-none text-gray-500"
+                aria-label="Close"
+              >
                 ×
               </button>
             </div>
-            <div className="mb-4 aspect-square overflow-hidden rounded-md bg-gray-100">
+            <div className="mb-4 aspect-square max-h-[40vh] overflow-hidden rounded-md bg-gray-100 sm:max-h-none">
               <CatalogImage
                 src={previewImage(activeProduct, activeColorName)}
                 alt={activeProduct.name}
@@ -372,6 +423,17 @@ export default function ProductsPage() {
                   productRequiresSize(activeProduct) ? pick?.size : undefined
                 )
               )}
+              {addQty > 1 && (
+                <span className="ml-2 text-sm font-normal text-gray-600">
+                  × {addQty} ={' '}
+                  {formatPrice(
+                    getPriceForSize(
+                      activeProduct,
+                      productRequiresSize(activeProduct) ? pick?.size : undefined
+                    ) * addQty
+                  )}
+                </span>
+              )}
             </p>
 
             {productRequiresColor(activeProduct) && (
@@ -383,7 +445,7 @@ export default function ProductsPage() {
                       key={color.name}
                       type="button"
                       onClick={() => updateSelection(activeProduct.id, { color: color.name })}
-                      className={`rounded-md border px-3 py-1.5 text-sm font-medium text-gray-900 ${
+                      className={`rounded-md border px-3 py-2 text-sm font-medium text-gray-900 ${
                         pick?.color === color.name
                           ? 'border-[#ffb81c] bg-[#ffb81c]/25'
                           : 'border-gray-300 bg-white'
@@ -405,7 +467,7 @@ export default function ProductsPage() {
                       key={size}
                       type="button"
                       onClick={() => updateSelection(activeProduct.id, { size })}
-                      className={`rounded-md border px-3 py-1.5 text-sm font-medium text-gray-900 ${
+                      className={`min-w-11 rounded-md border px-3 py-2 text-sm font-medium text-gray-900 ${
                         pick?.size === size
                           ? 'border-[#ffb81c] bg-[#ffb81c]/25'
                           : 'border-gray-300 bg-white'
@@ -418,6 +480,50 @@ export default function ProductsPage() {
               </div>
             )}
 
+            {/* Qty stepper — budget-capped so shoppers can add multiples of one SKU. */}
+            <div className="mb-4">
+              <label htmlFor="add-qty" className="mb-2 block text-sm font-medium text-gray-700">
+                Quantity
+              </label>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  className="flex h-11 w-11 items-center justify-center rounded-md border border-gray-300 text-lg font-medium text-gray-900"
+                  onClick={() => setAddQty((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <input
+                  id="add-qty"
+                  type="number"
+                  min={1}
+                  max={maxAffordableQty}
+                  value={addQty}
+                  onChange={(e) => {
+                    const next = Math.floor(Number(e.target.value))
+                    if (!Number.isFinite(next)) {
+                      setAddQty(1)
+                      return
+                    }
+                    setAddQty(Math.min(maxAffordableQty, Math.max(1, next)))
+                    setError('')
+                  }}
+                  className="w-20 rounded-md border border-gray-300 px-3 py-2 text-center font-medium text-gray-900"
+                />
+                <button
+                  type="button"
+                  className="flex h-11 w-11 items-center justify-center rounded-md border border-gray-300 text-lg font-medium text-gray-900 disabled:opacity-40"
+                  onClick={() => setAddQty((q) => Math.min(maxAffordableQty, q + 1))}
+                  disabled={addQty >= maxAffordableQty}
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+                <span className="text-xs text-gray-500">Up to {maxAffordableQty} in budget</span>
+              </div>
+            </div>
+
             {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
 
             <button
@@ -426,26 +532,31 @@ export default function ProductsPage() {
               className="w-full rounded-md py-3 font-medium text-gray-900 hover:opacity-90"
               style={{ backgroundColor: ACCENT }}
             >
-              Add to cart
+              Add {addQty > 1 ? `${addQty} to cart` : 'to cart'}
             </button>
           </div>
         </div>
       )}
 
-      {/* Cart drawer */}
+      {/* Cart drawer — full-width sheet on phones */}
       {showCart && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-50 flex items-end justify-end sm:items-stretch"
           onClick={() => setShowCart(false)}
           style={{ backgroundColor: 'rgba(0,0,0,0.4)' }}
         >
           <div
-            className="flex h-full w-full max-w-md flex-col bg-white shadow-xl"
+            className="flex h-[90vh] w-full max-w-md flex-col rounded-t-2xl bg-white shadow-xl sm:h-full sm:rounded-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b p-4">
-              <h2 className="text-lg font-bold text-gray-900">Your cart</h2>
-              <button type="button" onClick={() => setShowCart(false)} className="text-2xl text-gray-500">
+              <h2 className="font-display text-lg font-bold text-gray-900">Your cart</h2>
+              <button
+                type="button"
+                onClick={() => setShowCart(false)}
+                className="min-h-11 min-w-11 text-2xl text-gray-500"
+                aria-label="Close cart"
+              >
                 ×
               </button>
             </div>
@@ -456,7 +567,11 @@ export default function ProductsPage() {
                 return (
                   <div key={key} className="mb-4 flex gap-3 border-b border-gray-100 pb-4">
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded bg-gray-100">
-                      <CatalogImage src={line.imageUrl} alt={line.name} className="h-full w-full object-cover" />
+                      <CatalogImage
+                        src={line.imageUrl}
+                        alt={line.name}
+                        className="h-full w-full object-contain"
+                      />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-gray-900">{line.name}</p>
@@ -467,16 +582,18 @@ export default function ProductsPage() {
                       <div className="mt-2 flex items-center gap-2">
                         <button
                           type="button"
-                          className="h-7 w-7 rounded border border-gray-300 text-gray-800"
+                          className="flex h-10 w-10 items-center justify-center rounded border border-gray-300 text-gray-800"
                           onClick={() => updateQty(key, line.qty - 1)}
+                          aria-label="Decrease quantity"
                         >
                           −
                         </button>
-                        <span className="w-6 text-center text-sm text-gray-900">{line.qty}</span>
+                        <span className="w-8 text-center text-sm text-gray-900">{line.qty}</span>
                         <button
                           type="button"
-                          className="h-7 w-7 rounded border border-gray-300 text-gray-800"
+                          className="flex h-10 w-10 items-center justify-center rounded border border-gray-300 text-gray-800"
                           onClick={() => updateQty(key, line.qty + 1)}
+                          aria-label="Increase quantity"
                         >
                           +
                         </button>
@@ -486,7 +603,7 @@ export default function ProductsPage() {
                 )
               })}
             </div>
-            <div className="border-t p-4">
+            <div className="border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <p className="mb-3 text-sm text-gray-700">
                 Total: <strong>{formatPrice(spent)}</strong> · Remaining:{' '}
                 <strong>{formatPrice(remaining)}</strong>

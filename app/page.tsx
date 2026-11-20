@@ -35,11 +35,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4" style={{ backgroundColor: BG }}>
+    <div
+      className="relative flex min-h-screen items-center justify-center px-3 py-14 sm:px-4 sm:py-8"
+      style={{ backgroundColor: BG }}
+    >
       <ExportOrdersButton />
       <HelpIcon />
 
-      <div className="relative z-10 w-full max-w-md rounded-lg bg-white p-8 shadow-lg">
+      <div className="relative z-10 w-full max-w-md rounded-lg bg-white p-6 shadow-lg sm:p-8">
         <div className="mb-8 text-center">
           <div className="mb-4 flex justify-center">
             <StrykerLogo className="max-w-[160px]" />

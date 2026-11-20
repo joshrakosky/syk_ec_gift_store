@@ -1,9 +1,18 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Stryker Gift Store',
   description: 'Stryker gift selection and shipping collection',
+}
+
+// Mobile-first viewport so the store scales correctly on phones.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#0b1220',
 }
 
 export default function RootLayout({

@@ -36,11 +36,14 @@ export default function ConfirmationPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4" style={{ backgroundColor: BG }}>
+    <div
+      className="relative flex min-h-screen items-center justify-center px-3 py-14 sm:px-4"
+      style={{ backgroundColor: BG }}
+    >
       <ExportOrdersButton />
       <HelpIcon />
 
-      <div className="relative z-10 w-full max-w-md rounded-lg bg-white p-8 text-center shadow-lg">
+      <div className="relative z-10 w-full max-w-md rounded-lg bg-white p-6 text-center shadow-lg sm:p-8">
         <button
           onClick={handleClose}
           className="absolute top-4 right-4 text-gray-400 transition-colors hover:text-gray-600 focus:outline-none"

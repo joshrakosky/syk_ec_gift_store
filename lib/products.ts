@@ -100,6 +100,11 @@ export function getPriceForSize(product: GiftProduct, size?: string): number {
   return product.price
 }
 
+/** Lowest list price for a product (base size). Used to hide items over remaining budget. */
+export function getMinPrice(product: GiftProduct): number {
+  return product.price
+}
+
 export function productRequiresSize(product: GiftProduct): boolean {
   return (product.available_sizes?.length ?? 0) > 0
 }
@@ -112,6 +117,7 @@ export const PRODUCT_STYLES = [
   "Men's",
   "Women's",
   'Bags',
+  'Electronics',
   'Drinkware',
   'Coolers',
   'Blankets',
@@ -125,13 +131,19 @@ export function getProductStyle(product: GiftProduct): ProductStyle {
   const name = product.name.toLowerCase()
   if (/\bwom[ae]n['’]?s?\b/.test(name)) return "Women's"
   if (/\b(cooler)\b/.test(name)) return 'Coolers'
-  if (/\b(backpack|duffel|duffle|tote|travel pack|travel bag|garment)\b/.test(name)) return 'Bags'
+  // Soft kits / weekenders count as bags even when the name omits "duffel" / "backpack".
+  if (
+    /\b(backpack|duffel|duffle|tote|travel pack|travel bag|garment|weekender|to-?go kit|wellness)\b/.test(
+      name
+    )
+  ) {
+    return 'Bags'
+  }
+  if (/\b(earbud|earbuds|speaker|power bank|power boost)\b/.test(name)) return 'Electronics'
   if (/\b(tumbler|bottle|cup|mug|pint)\b/.test(name)) return 'Drinkware'
   if (/\b(blanket)\b/.test(name)) return 'Blankets'
   if (/\b(jacket|vest|soft.?shell|rain|wind)\b/.test(name)) return "Men's"
-  if (/\b(chair|speaker|earbud|bbq|grill|cutting board|power bank|wellness)\b/.test(name)) {
-    return 'Outdoor'
-  }
+  if (/\b(chair|bbq|grill|cutting board)\b/.test(name)) return 'Outdoor'
   // Default apparel without Women's in the name lands in Men's.
   if (product.available_sizes && product.available_sizes.length > 1) return "Men's"
   return 'Outdoor'
@@ -142,6 +154,7 @@ function catalogGridRank(style: ProductStyle): number {
     "Men's",
     "Women's",
     'Bags',
+    'Electronics',
     'Drinkware',
     'Coolers',
     'Blankets',

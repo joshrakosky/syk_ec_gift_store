@@ -140,13 +140,13 @@ export default function ShippingPage() {
   const stateLabel = stateLabelForCountry(formData.country)
 
   return (
-    <div className="relative min-h-screen px-4 py-10" style={{ backgroundColor: BG }}>
+    <div className="relative min-h-screen px-3 pb-10 pt-14 sm:px-4 sm:pt-10" style={{ backgroundColor: BG }}>
       <ExportOrdersButton />
       <HelpIcon />
 
-      <div className="relative z-10 mx-auto max-w-2xl rounded-lg bg-white p-8 shadow-lg">
+      <div className="relative z-10 mx-auto max-w-2xl rounded-lg bg-white p-5 shadow-lg sm:p-8">
         <div className="mb-6 text-center">
-          <h1 className="mb-2 text-3xl font-bold text-gray-900">Shipping Details</h1>
+          <h1 className="font-display mb-2 text-2xl font-bold text-gray-900 sm:text-3xl">Shipping Details</h1>
           <p className="text-gray-600">
             Use your full legal name in Latin characters, matching the delivery address.
           </p>
@@ -296,7 +296,7 @@ export default function ShippingPage() {
                     checked={formData.addressType === type}
                     onChange={handleChange}
                   />
-                  {type === 'home' ? 'Home (B2C)' : 'Business (B2B)'}
+                  {type === 'home' ? 'Home' : 'Business'}
                 </label>
               ))}
             </div>

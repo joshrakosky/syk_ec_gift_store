@@ -23,11 +23,14 @@ export default function InstructionsPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 py-10" style={{ backgroundColor: BG }}>
+    <div
+      className="relative flex min-h-screen items-center justify-center px-3 py-14 sm:px-4 sm:py-10"
+      style={{ backgroundColor: BG }}
+    >
       <ExportOrdersButton />
       <HelpIcon />
 
-      <div className="relative z-10 w-full max-w-2xl rounded-lg bg-white p-8 shadow-lg md:p-10">
+      <div className="relative z-10 w-full max-w-2xl rounded-lg bg-white p-5 shadow-lg sm:p-8 md:p-10">
         <h1 className="font-display mb-4 text-2xl font-bold text-gray-900">Before you shop</h1>
         <p className="mb-6 text-gray-700">
           Welcome to the Stryker gift store. Please read these notes, then choose products within your budget.
