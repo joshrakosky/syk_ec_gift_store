@@ -42,33 +42,48 @@ export function buildOrderDetailRows(orders: OrderWithItems[]) {
 }
 
 export function buildProductCountRows(orders: OrderWithItems[]) {
+  // One row per product + color + size combo so production can filter/sort easily.
   const counts = new Map<
     string,
-    { name: string; sku: string; itemNumber: string; quantity: number }
+    {
+      name: string
+      color: string
+      size: string
+      sku: string
+      itemNumber: string
+      quantity: number
+    }
   >()
 
   for (const order of orders) {
     for (const item of order.items ?? []) {
-      const variantParts = [item.product_name]
-      if (item.color) variantParts.push(String(item.color))
-      if (item.size) variantParts.push(String(item.size))
-      const name = variantParts.join(' - ')
+      const name = item.product_name
+      const color = item.color || ''
+      const size = item.size || ''
       const sku = item.sku
       const itemNumber = item.item_number || ''
-      const key = `${sku}::${name}`
+      const key = `${sku}::${color}::${size}`
       const existing = counts.get(key)
       if (existing) {
         existing.quantity += item.quantity
       } else {
-        counts.set(key, { name, sku, itemNumber, quantity: item.quantity })
+        counts.set(key, { name, color, size, sku, itemNumber, quantity: item.quantity })
       }
     }
   }
 
   return Array.from(counts.values())
-    .sort((a, b) => a.name.localeCompare(b.name) || a.sku.localeCompare(b.sku))
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name) ||
+        a.color.localeCompare(b.color) ||
+        a.size.localeCompare(b.size) ||
+        a.sku.localeCompare(b.sku)
+    )
     .map((row) => ({
       'Product Name': row.name,
+      Color: row.color,
+      Size: row.size,
       SKU: row.sku,
       'Item #': row.itemNumber,
       Quantity: row.quantity,

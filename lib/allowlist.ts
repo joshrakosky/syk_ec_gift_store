@@ -34,3 +34,10 @@ export function getAllowlistEntry(email: string): AllowlistEntry | undefined {
   const normalized = normalizeEmail(email)
   return ALLOWLIST.find((entry) => entry.email === normalized)
 }
+
+/** Internal test emails may place more than one order (one-order rule still applies to invitees). */
+const MULTI_ORDER_TEST_EMAILS = new Set(['josh.rakosky@proforma.com'])
+
+export function allowsMultipleOrders(email: string): boolean {
+  return MULTI_ORDER_TEST_EMAILS.has(normalizeEmail(email))
+}

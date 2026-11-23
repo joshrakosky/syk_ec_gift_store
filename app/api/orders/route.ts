@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { isAllowlistedEmail, normalizeEmail } from '@/lib/allowlist'
+import { allowsMultipleOrders, isAllowlistedEmail, normalizeEmail } from '@/lib/allowlist'
 import { BUDGET } from '@/lib/budget'
 import {
   getPriceForSize,
@@ -196,18 +196,21 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { data: existingOrder, error: existingError } = await supabase
-      .from('syk_gifts_orders')
-      .select('order_number')
-      .eq('email', normalizedEmail)
-      .maybeSingle()
+    // Invitees: one order per email. Test emails (josh@proforma) may reorder freely.
+    if (!allowsMultipleOrders(normalizedEmail)) {
+      const { data: existingOrder, error: existingError } = await supabase
+        .from('syk_gifts_orders')
+        .select('order_number')
+        .eq('email', normalizedEmail)
+        .maybeSingle()
 
-    if (existingError) throw existingError
-    if (existingOrder) {
-      return NextResponse.json(
-        { error: 'This email has already been used to place an order. Only one order is allowed per email.' },
-        { status: 409 }
-      )
+      if (existingError) throw existingError
+      if (existingOrder) {
+        return NextResponse.json(
+          { error: 'This email has already been used to place an order. Only one order is allowed per email.' },
+          { status: 409 }
+        )
+      }
     }
 
     const orderNumber = await generateOrderNumber()

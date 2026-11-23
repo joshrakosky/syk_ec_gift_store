@@ -63,7 +63,10 @@ CREATE TABLE IF NOT EXISTS syk_gifts_orders (
 
 CREATE INDEX IF NOT EXISTS idx_syk_gifts_orders_order_number ON syk_gifts_orders(order_number);
 -- One store order per email (emails are stored lowercase).
-CREATE UNIQUE INDEX IF NOT EXISTS idx_syk_gifts_orders_one_per_email ON syk_gifts_orders(email);
+-- Test account josh.rakosky@proforma.com is excluded so it can reorder freely.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_syk_gifts_orders_one_per_email
+  ON syk_gifts_orders (email)
+  WHERE email <> 'josh.rakosky@proforma.com';
 CREATE INDEX IF NOT EXISTS idx_syk_gifts_orders_created_at ON syk_gifts_orders(created_at);
 
 ALTER TABLE syk_gifts_orders ENABLE ROW LEVEL SECURITY;
