@@ -16,6 +16,9 @@ const root = path.join(__dirname, '..')
 const imagesDir = path.join(root, 'public', 'images')
 const COMING_SOON = '/images/ImageComingSoon.jpg'
 
+/** SKUs to omit even if they appear on the sheet (retired / problem products). */
+const EXCLUDED_SKUS = new Set(['SYK-PR-805308'])
+
 const defaultSheet =
   process.argv[2] ||
   path.join(process.env.USERPROFILE || '', 'Downloads', 'SYK_PremiumGifts_11.20.26.xlsx')
@@ -146,8 +149,12 @@ for (let i = 0; i < rows.length; i++) {
   const price = Number(row.Price)
   if (!name || !sku || Number.isNaN(price)) continue
 
-  if (isRedRow(sheet, excelRow)) {
-    skippedRed.push({ sku, name, notes: clean(row.Notes) })
+  if (isRedRow(sheet, excelRow) || EXCLUDED_SKUS.has(sku)) {
+    skippedRed.push({
+      sku,
+      name,
+      notes: EXCLUDED_SKUS.has(sku) ? 'Excluded in seed script' : clean(row.Notes),
+    })
     continue
   }
 

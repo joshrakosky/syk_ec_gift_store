@@ -6,7 +6,7 @@
 -- Hide anything not on the current keep list (placeholders, red rows, old SKU renames).
 UPDATE syk_gifts_products
 SET active = false
-WHERE sku NOT IN ('SYK-PR-BRMTDT35L1', 'SYK-PR-BRMTDT25', 'SYK-PR-HYDRDB21', 'SYK-PR-HFMW305', 'SYK-PR-YETI2DB18L1', 'SYK-PR-YETI2DT20SK', 'SYK-PR-YETIDT20', 'SYK-PR-YETI2DB26L1', 'SYK-PR-YETIDM20L1', 'SYK-PR-RTIC318', 'SYK-PR-RTICB71', 'SYK-PR-420021', 'SYK-PR-107013', 'SYK-PR-107079', 'SYK-PR-805308', 'SYK-PR-140032', 'SYK-PR-103364', 'SYK-PR-719742', 'SYK-PR-719556', 'SYK-PR-200949RCH', 'SYK-AP-NF0A8EZK', 'SYK-AP-NF0A52S6', 'SYK-AP-91023', 'SYK-AP-413007', 'SYK-AP-95003', 'SYK-AP-EB905', 'SYK-AP-MMB800', 'SYK-AP-BB18882', 'SYK-AP-NF0A8EZN', 'SYK-AP-EB801', 'SYK-AP-BG516', 'SYK-AP-BG435', 'SYK-AP-108111', 'SYK-AP-795088', 'SYK-AP-108112', 'SYK-AP-108037', 'SYK-AP-OG761', 'SYK-AP-LOG761', 'SYK-AP-MM7104', 'SYK-AP-MM7105', 'SYK-AP-EB546', 'SYK-AP-EB547', 'SYK-AP-EB558', 'SYK-AP-CT102208', 'SYK-AP-CT104314', 'SYK-AP-EB550', 'SYK-AP-EB551', 'SYK-AP-EB559', 'SYK-AP-NF0A3LH4', 'SYK-AP-NF0A88D4', 'SYK-AP-NF0A3LH5', 'SYK-AP-EB500', 'SYK-AP-EB501', 'SYK-AP-NF0A88D5', 'SYK-AP-74241', 'SYK-AP-71261', 'SYK-AP-71262', 'SYK-AP-74085');
+WHERE sku NOT IN ('SYK-PR-BRMTDT35L1', 'SYK-PR-BRMTDT25', 'SYK-PR-HYDRDB21', 'SYK-PR-HFMW305', 'SYK-PR-YETI2DB18L1', 'SYK-PR-YETI2DT20SK', 'SYK-PR-YETIDT20', 'SYK-PR-YETI2DB26L1', 'SYK-PR-YETIDM20L1', 'SYK-PR-RTIC318', 'SYK-PR-RTICB71', 'SYK-PR-420021', 'SYK-PR-107013', 'SYK-PR-107079', 'SYK-PR-140032', 'SYK-PR-103364', 'SYK-PR-719742', 'SYK-PR-719556', 'SYK-PR-200949RCH', 'SYK-AP-NF0A8EZK', 'SYK-AP-NF0A52S6', 'SYK-AP-91023', 'SYK-AP-413007', 'SYK-AP-95003', 'SYK-AP-EB905', 'SYK-AP-MMB800', 'SYK-AP-BB18882', 'SYK-AP-NF0A8EZN', 'SYK-AP-EB801', 'SYK-AP-BG516', 'SYK-AP-BG435', 'SYK-AP-108111', 'SYK-AP-795088', 'SYK-AP-108112', 'SYK-AP-108037', 'SYK-AP-OG761', 'SYK-AP-LOG761', 'SYK-AP-MM7104', 'SYK-AP-MM7105', 'SYK-AP-EB546', 'SYK-AP-EB547', 'SYK-AP-EB558', 'SYK-AP-CT102208', 'SYK-AP-CT104314', 'SYK-AP-EB550', 'SYK-AP-EB551', 'SYK-AP-EB559', 'SYK-AP-NF0A3LH4', 'SYK-AP-NF0A88D4', 'SYK-AP-NF0A3LH5', 'SYK-AP-EB500', 'SYK-AP-EB501', 'SYK-AP-NF0A88D5', 'SYK-AP-74241', 'SYK-AP-71261', 'SYK-AP-71262', 'SYK-AP-74085');
 
 INSERT INTO syk_gifts_products (
   name, description, sku, item_number, price, price_by_size, image_url,
@@ -209,20 +209,6 @@ INSERT INTO syk_gifts_products (
   true
 ),
 (
-  'Kodiak IPX7 Waterproof Outdoor Bluetooth Speaker',
-  NULL,
-  'SYK-PR-805308',
-  '8053-08',
-  59.89,
-  NULL,
-  '/images/SYK-PR-805308_Black.jpg',
-  NULL,
-  NULL,
-  '[{"name":"Black","sku":"SYK-PR-805308-Black","image_url":"/images/SYK-PR-805308_Black.jpg"}]'::jsonb,
-  150,
-  true
-),
-(
   'Grill Master 13-Piece BBQ Set',
   NULL,
   'SYK-PR-140032',
@@ -233,7 +219,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-PR-140032-Black","image_url":"/images/SYK-PR-140032_Black.jpg"}]'::jsonb,
-  160,
+  150,
   true
 ),
 (
@@ -247,7 +233,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-PR-103364-Black","image_url":"/images/SYK-PR-103364_Black.jpg"}]'::jsonb,
-  170,
+  160,
   true
 ),
 (
@@ -261,7 +247,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-PR-719742-Black","image_url":"/images/SYK-PR-719742_Black.jpg"}]'::jsonb,
-  180,
+  170,
   true
 ),
 (
@@ -275,7 +261,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-PR-719556-Black","image_url":"/images/SYK-PR-719556_Black.jpg"}]'::jsonb,
-  190,
+  180,
   true
 ),
 (
@@ -289,7 +275,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Raven Crosshatch","sku":"SYK-PR-200949RCH-RavenCrosshatch","image_url":"/images/SYK-PR-200949RCH_RavenCrosshatch.jpg"}]'::jsonb,
-  200,
+  190,
   true
 ),
 (
@@ -303,7 +289,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A8EZK-TNFBlack","image_url":"/images/SYK-AP-NF0A8EZK_TNFBlack.jpg"}]'::jsonb,
-  210,
+  200,
   true
 ),
 (
@@ -317,7 +303,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Mid Grey Dark Heather TNF Black","sku":"SYK-AP-NF0A52S6-MidGreyDarkHeatherTNFBlack","image_url":"/images/SYK-AP-NF0A52S6_MidGreyDarkHeatherTNFBlack.jpg"},{"name":"TNF Black","sku":"SYK-AP-NF0A52S6-TNFBlack","image_url":"/images/SYK-AP-NF0A52S6_TNFBlack.jpg"}]'::jsonb,
-  220,
+  210,
   true
 ),
 (
@@ -331,7 +317,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Blacktop","sku":"SYK-AP-91023-Blacktop","image_url":"/images/SYK-AP-91023_Blacktop.jpg"},{"name":"Storm Grey","sku":"SYK-AP-91023-StormGrey","image_url":"/images/SYK-AP-91023_StormGrey.jpg"}]'::jsonb,
-  230,
+  220,
   true
 ),
 (
@@ -345,7 +331,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-AP-413007-Black","image_url":"/images/SYK-AP-413007_Black.jpg"},{"name":"Charcoal","sku":"SYK-AP-413007-Charcoal","image_url":"/images/SYK-AP-413007_Charcoal.jpg"}]'::jsonb,
-  240,
+  230,
   true
 ),
 (
@@ -359,7 +345,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Blacktop","sku":"SYK-AP-95003-Blacktop","image_url":"/images/SYK-AP-95003_Blacktop.jpg"}]'::jsonb,
-  250,
+  240,
   true
 ),
 (
@@ -373,7 +359,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-AP-EB905-Black","image_url":"/images/SYK-AP-EB905_Black.jpg"}]'::jsonb,
-  260,
+  250,
   true
 ),
 (
@@ -387,7 +373,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-MMB800-DeepBlack","image_url":"/images/SYK-AP-MMB800_DeepBlack.jpg"}]'::jsonb,
-  270,
+  260,
   true
 ),
 (
@@ -401,7 +387,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-BB18882-DeepBlack","image_url":"/images/SYK-AP-BB18882_DeepBlack.jpg"}]'::jsonb,
-  280,
+  270,
   true
 ),
 (
@@ -415,7 +401,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A8EZN-TNFBlack","image_url":"/images/SYK-AP-NF0A8EZN_TNFBlack.jpg"}]'::jsonb,
-  290,
+  280,
   true
 ),
 (
@@ -429,7 +415,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black Grey Steel","sku":"SYK-AP-EB801-BlackGreySteel","image_url":"/images/SYK-AP-EB801_BlackGreySteel.jpg"},{"name":"Metal Grey Expedition Blue","sku":"SYK-AP-EB801-MetalGreyExpeditionBlue","image_url":"/images/SYK-AP-EB801_MetalGreyExpeditionBlue.jpg"}]'::jsonb,
-  300,
+  290,
   true
 ),
 (
@@ -443,7 +429,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Black","sku":"SYK-AP-BG516-Black","image_url":"/images/SYK-AP-BG516_Black.jpg"},{"name":"Charcoal Dark Charcoal","sku":"SYK-AP-BG516-CharcoalDarkCharcoal","image_url":"/images/SYK-AP-BG516_CharcoalDarkCharcoal.jpg"}]'::jsonb,
-  310,
+  300,
   true
 ),
 (
@@ -457,7 +443,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-BG435-DeepBlack","image_url":"/images/SYK-AP-BG435_DeepBlack.jpg"},{"name":"Storm Grey","sku":"SYK-AP-BG435-StormGrey","image_url":"/images/SYK-AP-BG435_StormGrey.jpg"}]'::jsonb,
-  320,
+  310,
   true
 ),
 (
@@ -471,7 +457,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Gray","sku":"SYK-AP-108111-Gray","image_url":"/images/SYK-AP-108111_Gray.jpg"}]'::jsonb,
-  330,
+  320,
   true
 ),
 (
@@ -485,7 +471,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Light Gray","sku":"SYK-AP-795088-LightGray","image_url":"/images/SYK-AP-795088_LightGray.jpg"}]'::jsonb,
-  340,
+  330,
   true
 ),
 (
@@ -499,7 +485,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Gray","sku":"SYK-AP-108112-Gray","image_url":"/images/SYK-AP-108112_Gray.jpg"}]'::jsonb,
-  350,
+  340,
   true
 ),
 (
@@ -513,7 +499,7 @@ INSERT INTO syk_gifts_products (
   NULL,
   NULL,
   '[{"name":"Gray","sku":"SYK-AP-108037-Gray","image_url":"/images/SYK-AP-108037_Gray.jpg"}]'::jsonb,
-  360,
+  350,
   true
 ),
 (
@@ -527,7 +513,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Blacktop","sku":"SYK-AP-OG761-Blacktop","image_url":"/images/SYK-AP-OG761_Blacktop.jpg"}]'::jsonb,
-  370,
+  360,
   true
 ),
 (
@@ -541,7 +527,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Blacktop","sku":"SYK-AP-LOG761-Blacktop","image_url":"/images/SYK-AP-LOG761_Blacktop.jpg"}]'::jsonb,
-  380,
+  370,
   true
 ),
 (
@@ -555,7 +541,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-MM7104-DeepBlack","image_url":"/images/SYK-AP-MM7104_DeepBlack.jpg"},{"name":"Storm Grey","sku":"SYK-AP-MM7104-StormGrey","image_url":"/images/SYK-AP-MM7104_StormGrey.jpg"}]'::jsonb,
-  390,
+  380,
   true
 ),
 (
@@ -569,7 +555,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-MM7105-DeepBlack","image_url":"/images/SYK-AP-MM7105_DeepBlack.jpg"}]'::jsonb,
-  400,
+  390,
   true
 ),
 (
@@ -583,7 +569,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-EB546-DeepBlack","image_url":"/images/SYK-AP-EB546_DeepBlack.jpg"},{"name":"Iron Gate","sku":"SYK-AP-EB546-IronGate","image_url":"/images/SYK-AP-EB546_IronGate.jpg"}]'::jsonb,
-  410,
+  400,
   true
 ),
 (
@@ -597,7 +583,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Deep Black","sku":"SYK-AP-EB547-DeepBlack","image_url":"/images/SYK-AP-EB547_DeepBlack.jpg"},{"name":"Iron Gate","sku":"SYK-AP-EB547-IronGate","image_url":"/images/SYK-AP-EB547_IronGate.jpg"}]'::jsonb,
-  420,
+  410,
   true
 ),
 (
@@ -611,7 +597,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-EB558-Black","image_url":"/images/SYK-AP-EB558_Black.jpg"},{"name":"Metal Grey Grey Steel","sku":"SYK-AP-EB558-MetalGreyGreySteel","image_url":"/images/SYK-AP-EB558_MetalGreyGreySteel.jpg"}]'::jsonb,
-  430,
+  420,
   true
 ),
 (
@@ -625,7 +611,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-CT102208-Black","image_url":"/images/SYK-AP-CT102208_Black.jpg"},{"name":"Shadow Grey","sku":"SYK-AP-CT102208-ShadowGrey","image_url":"/images/SYK-AP-CT102208_ShadowGrey.jpg"}]'::jsonb,
-  440,
+  430,
   true
 ),
 (
@@ -639,7 +625,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-CT104314-Black","image_url":"/images/SYK-AP-CT104314_Black.jpg"},{"name":"Shadow Grey","sku":"SYK-AP-CT104314-ShadowGrey","image_url":"/images/SYK-AP-CT104314_ShadowGrey.jpg"}]'::jsonb,
-  450,
+  440,
   true
 ),
 (
@@ -653,7 +639,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black Steel Grey","sku":"SYK-AP-EB550-BlackSteelGrey","image_url":"/images/SYK-AP-EB550_BlackSteelGrey.jpg"}]'::jsonb,
-  460,
+  450,
   true
 ),
 (
@@ -667,7 +653,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black Steel Grey","sku":"SYK-AP-EB551-BlackSteelGrey","image_url":"/images/SYK-AP-EB551_BlackSteelGrey.jpg"}]'::jsonb,
-  470,
+  460,
   true
 ),
 (
@@ -681,7 +667,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-EB559-Black","image_url":"/images/SYK-AP-EB559_Black.jpg"},{"name":"Metal Grey Grey Steel","sku":"SYK-AP-EB559-MetalGreyGreySteel","image_url":"/images/SYK-AP-EB559_MetalGreyGreySteel.jpg"}]'::jsonb,
-  480,
+  470,
   true
 ),
 (
@@ -695,7 +681,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A3LH4-TNFBlack","image_url":"/images/SYK-AP-NF0A3LH4_TNFBlack.jpg"},{"name":"TNF Dark Grey Heather","sku":"SYK-AP-NF0A3LH4-TNFDarkGreyHeather","image_url":"/images/SYK-AP-NF0A3LH4_TNFDarkGreyHeather.jpg"}]'::jsonb,
-  490,
+  480,
   true
 ),
 (
@@ -709,7 +695,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['S', 'M', 'L', 'XL', '2XL'],
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A88D4-TNFBlack","image_url":"/images/SYK-AP-NF0A88D4_TNFBlack.jpg"},{"name":"TNF Dark Heather Grey","sku":"SYK-AP-NF0A88D4-TNFDarkHeatherGrey","image_url":"/images/SYK-AP-NF0A88D4_TNFDarkHeatherGrey.jpg"}]'::jsonb,
-  500,
+  490,
   true
 ),
 (
@@ -723,7 +709,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['S', 'M', 'L', 'XL', '2XL'],
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A3LH5-TNFBlack","image_url":"/images/SYK-AP-NF0A3LH5_TNFBlack.jpg"},{"name":"TNF Dark Heather Grey","sku":"SYK-AP-NF0A3LH5-TNFDarkHeatherGrey","image_url":"/images/SYK-AP-NF0A3LH5_TNFDarkHeatherGrey.jpg"}]'::jsonb,
-  510,
+  500,
   true
 ),
 (
@@ -737,7 +723,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-EB500-Black","image_url":"/images/SYK-AP-EB500_Black.jpg"},{"name":"Grey Steel","sku":"SYK-AP-EB500-GreySteel","image_url":"/images/SYK-AP-EB500_GreySteel.jpg"}]'::jsonb,
-  520,
+  510,
   true
 ),
 (
@@ -751,7 +737,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-EB501-Black","image_url":"/images/SYK-AP-EB501_Black.jpg"},{"name":"Grey Steel","sku":"SYK-AP-EB501-GreySteel","image_url":"/images/SYK-AP-EB501_GreySteel.jpg"}]'::jsonb,
-  530,
+  520,
   true
 ),
 (
@@ -765,7 +751,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"TNF Black","sku":"SYK-AP-NF0A88D5-TNFBlack","image_url":"/images/SYK-AP-NF0A88D5_TNFBlack.jpg"},{"name":"TNF Dark Heather Grey","sku":"SYK-AP-NF0A88D5-TNFDarkHeatherGrey","image_url":"/images/SYK-AP-NF0A88D5_TNFDarkHeatherGrey.jpg"}]'::jsonb,
-  540,
+  530,
   true
 ),
 (
@@ -779,7 +765,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-74241-Black","image_url":"/images/SYK-AP-74241_Black.jpg"},{"name":"Gray Fog Ebony Black","sku":"SYK-AP-74241-GrayFogEbonyBlack","image_url":"/images/SYK-AP-74241_GrayFogEbonyBlack.jpg"}]'::jsonb,
-  550,
+  540,
   true
 ),
 (
@@ -793,7 +779,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-71261-Black","image_url":"/images/SYK-AP-71261_Black.jpg"},{"name":"Gray Fog","sku":"SYK-AP-71261-GrayFog","image_url":"/images/SYK-AP-71261_GrayFog.jpg"}]'::jsonb,
-  560,
+  550,
   true
 ),
 (
@@ -807,7 +793,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-71262-Black","image_url":"/images/SYK-AP-71262_Black.jpg"},{"name":"Gray Fog","sku":"SYK-AP-71262-GrayFog","image_url":"/images/SYK-AP-71262_GrayFog.jpg"}]'::jsonb,
-  570,
+  560,
   true
 ),
 (
@@ -821,7 +807,7 @@ INSERT INTO syk_gifts_products (
   ARRAY['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
   NULL,
   '[{"name":"Black","sku":"SYK-AP-74085-Black","image_url":"/images/SYK-AP-74085_Black.jpg"},{"name":"Gray Fog Ebony Black","sku":"SYK-AP-74085-GrayFogEbonyBlack","image_url":"/images/SYK-AP-74085_GrayFogEbonyBlack.jpg"}]'::jsonb,
-  580,
+  570,
   true
 )
 ON CONFLICT (sku) DO UPDATE SET
