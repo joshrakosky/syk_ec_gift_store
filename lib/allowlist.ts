@@ -1,4 +1,4 @@
-// Hardcoded invite list for the Stryker gift store (9 shoppers + test admin).
+// Hardcoded invite list for the Stryker gift store (shoppers + test admin).
 // Emails are compared lowercase; names are for display on instructions if needed.
 
 export interface AllowlistEntry {
@@ -17,6 +17,9 @@ export const ALLOWLIST: AllowlistEntry[] = [
   { name: 'Ann Mullins', email: 'ann.mullins@stryker.com', location: 'Kerry, Ireland' },
   { name: 'Epaphra Sattenapalli', email: 'epaphra.sattenapalli@stryker.com', location: 'Washington, USA' },
   { name: 'Frank Moloney', email: 'frank.moloney@stryker.com', location: 'Cork, Ireland' },
+  { name: 'Niamh McCarthy', email: 'niamh.mccarthy@stryker.com', location: '' },
+  { name: 'Jill Smith', email: 'jill.smith@stryker.com', location: '' },
+  { name: 'Denis Ethier', email: 'denis.ethier@stryker.com', location: '' },
   // Internal test access
   { name: 'Josh Rakosky', email: 'josh.rakosky@proforma.com', location: 'Test' },
 ]
