@@ -50,7 +50,7 @@ export default function ExportOrdersButton() {
 
       const orders = await fetchAllRows<Order>((from, to) =>
         supabase
-          .from('syk_gifts_orders')
+          .from('syk_ec_gifts_orders')
           .select('*')
           .order('created_at', { ascending: false })
           .range(from, to)
@@ -58,7 +58,7 @@ export default function ExportOrdersButton() {
 
       const items = await fetchAllRows<OrderItem>((from, to) =>
         supabase
-          .from('syk_gifts_order_items')
+          .from('syk_ec_gifts_order_items')
           .select('*')
           .order('created_at', { ascending: true })
           .range(from, to)

@@ -1,4 +1,4 @@
-// Stryker gift catalog helpers. Products live in syk_gifts_products.
+// Stryker Emergency Care gift catalog helpers. Products live in syk_ec_gifts_products.
 // Placeholder images reuse /public/images until the real spreadsheet art lands.
 
 import { supabase } from '@/lib/supabase'
@@ -186,7 +186,7 @@ export function previewImage(product: GiftProduct, colorName?: string): string {
 
 export async function fetchActiveProducts(): Promise<GiftProduct[]> {
   const { data, error } = await supabase
-    .from('syk_gifts_products')
+    .from('syk_ec_gifts_products')
     .select('*')
     .eq('active', true)
     .order('sort_order', { ascending: true })
@@ -197,7 +197,7 @@ export async function fetchActiveProducts(): Promise<GiftProduct[]> {
 
 export async function fetchProductById(id: string): Promise<GiftProduct | null> {
   const { data, error } = await supabase
-    .from('syk_gifts_products')
+    .from('syk_ec_gifts_products')
     .select('*')
     .eq('id', id)
     .eq('active', true)

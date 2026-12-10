@@ -62,7 +62,7 @@ export default function ConfirmationPage() {
             ✓
           </div>
           <h1 className="mb-2 text-3xl font-bold text-gray-900">Order Confirmed</h1>
-          <p className="text-gray-600">Thank you for your Stryker gift order</p>
+          <p className="text-gray-600">Thank you for your Stryker Emergency Care gift order</p>
         </div>
 
         <div className="mb-6 rounded-lg bg-gray-50 p-6">
@@ -75,7 +75,7 @@ export default function ConfirmationPage() {
         </p>
 
         <a
-          href={`mailto:?subject=Stryker Gift Store Order Confirmation - ${orderNumber}&body=Thank you for your order!%0D%0A%0D%0AYour Order Number: ${orderNumber}%0D%0A`}
+          href={`mailto:?subject=Stryker Emergency Care Gift Store Order Confirmation - ${orderNumber}&body=Thank you for your order!%0D%0A%0D%0AYour Order Number: ${orderNumber}%0D%0A`}
           onClick={() => {
             setTimeout(() => clearFullSession(), 100)
           }}

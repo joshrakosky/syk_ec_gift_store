@@ -1,4 +1,5 @@
-// Hardcoded invite list for the Stryker gift store (shoppers + test admin).
+// Hardcoded invite list for the Stryker Emergency Care gift store.
+// New EC invitees will be added here later; Josh stays for test access.
 // Emails are compared lowercase; names are for display on instructions if needed.
 
 export interface AllowlistEntry {
@@ -8,19 +9,7 @@ export interface AllowlistEntry {
 }
 
 export const ALLOWLIST: AllowlistEntry[] = [
-  { name: 'Juergen Niess', email: 'juergen.niess@stryker.com', location: 'Germany' },
-  { name: 'Kanishka Tirumala', email: 'kanishka.tirumala@stryker.com', location: 'Texas, USA' },
-  { name: 'Jeetendra Pradhan', email: 'jeetendra.pradhan@stryker.com', location: 'Mahwah, New Jersey, USA' },
-  { name: 'Manoj Kumar', email: 'manoj.kumar03@stryker.com', location: 'Venlo, Netherlands' },
-  { name: 'Salla Heinaro', email: 'salla.heinaro@stryker.com', location: 'UK' },
-  { name: 'Roger Pluijm', email: 'roger.pluijm@stryker.com', location: 'Amsterdam, Netherlands' },
-  { name: 'Ann Mullins', email: 'ann.mullins@stryker.com', location: 'Kerry, Ireland' },
-  { name: 'Epaphra Sattenapalli', email: 'epaphra.sattenapalli@stryker.com', location: 'Washington, USA' },
-  { name: 'Frank Moloney', email: 'frank.moloney@stryker.com', location: 'Cork, Ireland' },
-  { name: 'Niamh McCarthy', email: 'niamh.mccarthy@stryker.com', location: '' },
-  { name: 'Jill Smith', email: 'jill.smith@stryker.com', location: '' },
-  { name: 'Denis Ethier', email: 'denis.ethier@stryker.com', location: '' },
-  // Internal test access
+  // Internal test access — keep until the real EC roster lands
   { name: 'Josh Rakosky', email: 'josh.rakosky@proforma.com', location: 'Test' },
 ]
 

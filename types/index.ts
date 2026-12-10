@@ -30,7 +30,7 @@ export interface ShippingInfo {
   vatEori: string
 }
 
-/** Row in syk_gifts_orders. */
+/** Row in syk_ec_gifts_orders. */
 export interface Order {
   id: string
   order_number: string
@@ -53,7 +53,7 @@ export interface Order {
   created_at: string
 }
 
-/** Row in syk_gifts_order_items. */
+/** Row in syk_ec_gifts_order_items. */
 export interface OrderItem {
   id: string
   order_id: string

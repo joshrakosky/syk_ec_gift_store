@@ -2,7 +2,7 @@
 -- Swap with the real spreadsheet seed later (same columns / upsert on sku).
 -- Images reuse existing /public/images assets until final art arrives.
 
-INSERT INTO syk_gifts_products (
+INSERT INTO syk_ec_gifts_products (
   name, description, sku, price, price_by_size, image_url,
   available_sizes, size_chart_url, available_colors, sort_order, active
 ) VALUES

@@ -27,10 +27,10 @@ interface IncomingItem {
   quantity?: number
 }
 
-// Sequential order numbers: SYKG-001, SYKG-002, ...
+// Sequential order numbers: SYKEC-001, SYKEC-002, ...
 async function generateOrderNumber(): Promise<string> {
   const { data: orders, error } = await supabase
-    .from('syk_gifts_orders')
+    .from('syk_ec_gifts_orders')
     .select('order_number')
     .order('created_at', { ascending: false })
     .limit(1)
@@ -41,16 +41,16 @@ async function generateOrderNumber(): Promise<string> {
   }
 
   if (!orders || orders.length === 0) {
-    return 'SYKG-001'
+    return 'SYKEC-001'
   }
 
-  const match = String(orders[0].order_number).match(/SYKG-(\d+)/i)
+  const match = String(orders[0].order_number).match(/SYKEC-(\d+)/i)
   if (match) {
     const nextNumber = parseInt(match[1], 10) + 1
-    return `SYKG-${String(nextNumber).padStart(3, '0')}`
+    return `SYKEC-${String(nextNumber).padStart(3, '0')}`
   }
 
-  return 'SYKG-001'
+  return 'SYKEC-001'
 }
 
 export async function POST(request: NextRequest) {
@@ -145,7 +145,7 @@ export async function POST(request: NextRequest) {
       }
 
       const { data: productRow, error: productError } = await supabase
-        .from('syk_gifts_products')
+        .from('syk_ec_gifts_products')
         .select('*')
         .eq('id', productId)
         .eq('active', true)
@@ -199,7 +199,7 @@ export async function POST(request: NextRequest) {
     // Invitees: one order per email. Test emails (josh@proforma) may reorder freely.
     if (!allowsMultipleOrders(normalizedEmail)) {
       const { data: existingOrder, error: existingError } = await supabase
-        .from('syk_gifts_orders')
+        .from('syk_ec_gifts_orders')
         .select('order_number')
         .eq('email', normalizedEmail)
         .maybeSingle()
@@ -218,7 +218,7 @@ export async function POST(request: NextRequest) {
     const legalLast = String(lastName).trim()
 
     const { data: order, error: orderError } = await supabase
-      .from('syk_gifts_orders')
+      .from('syk_ec_gifts_orders')
       .insert({
         order_number: orderNumber,
         email: normalizedEmail,
@@ -244,7 +244,7 @@ export async function POST(request: NextRequest) {
     if (orderError) {
       const duplicate =
         orderError.message?.includes('duplicate key') ||
-        orderError.message?.includes('idx_syk_gifts_orders_one_per_email')
+        orderError.message?.includes('idx_syk_ec_gifts_orders_one_per_email')
       if (duplicate) {
         return NextResponse.json(
           { error: 'This email has already been used to place an order. Only one order is allowed per email.' },
@@ -259,10 +259,10 @@ export async function POST(request: NextRequest) {
       ...line,
     }))
 
-    const { error: itemsError } = await supabase.from('syk_gifts_order_items').insert(itemRows)
+    const { error: itemsError } = await supabase.from('syk_ec_gifts_order_items').insert(itemRows)
     if (itemsError) {
       // Best-effort cleanup so a partial order does not block the email forever.
-      await supabase.from('syk_gifts_orders').delete().eq('id', order.id)
+      await supabase.from('syk_ec_gifts_orders').delete().eq('id', order.id)
       throw itemsError
     }
 
@@ -275,9 +275,9 @@ export async function POST(request: NextRequest) {
   } catch (error: unknown) {
     console.error('Order creation error:', error)
     const message = supabaseMessage(error)
-    if (message.includes('syk_gifts_orders') && message.includes('does not exist')) {
+    if (message.includes('syk_ec_gifts_orders') && message.includes('does not exist')) {
       return NextResponse.json(
-        { error: 'Orders table is missing. Run migrations/01-syk-gifts-schema.sql in the Supabase SQL editor.' },
+        { error: 'Orders table is missing. Run migrations/01-syk-ec-gifts-schema.sql in the Supabase SQL editor.' },
         { status: 500 }
       )
     }

@@ -1,7 +1,11 @@
 // Excel builders: Order Details (one row per line item) + Product Counts.
+// Shipper # is team-report only — never shown on the shopper UI.
 
 import { formatPrice } from '@/lib/products'
 import type { OrderItem, OrderWithItems } from '@/types'
+
+/** FedEx account used as the shipper # on internal exports. */
+export const SHIPPER_NUMBER = '664481316'
 
 export function buildOrderDetailRows(orders: OrderWithItems[]) {
   const rows: Record<string, string | number>[] = []
@@ -25,6 +29,8 @@ export function buildOrderDetailRows(orders: OrderWithItems[]) {
         Country: order.shipping_country,
         'Address Type': order.address_type,
         'VAT / EORI': order.vat_eori || '',
+        // Constant FedEx shipper account for fulfillment reports
+        'Shipper #': SHIPPER_NUMBER,
         'Product Name': item?.product_name || '',
         Color: item?.color || '',
         Size: item?.size || '',
@@ -91,7 +97,7 @@ export function buildProductCountRows(orders: OrderWithItems[]) {
 }
 
 export function giftExportFilename(date = new Date()): string {
-  return `syk-gifts-orders-${date.toISOString().split('T')[0]}.xlsx`
+  return `syk-ec-gifts-orders-${date.toISOString().split('T')[0]}.xlsx`
 }
 
 export type { OrderItem }

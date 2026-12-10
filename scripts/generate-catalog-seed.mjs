@@ -1,5 +1,5 @@
 /**
- * Builds migrations/03-syk-gifts-catalog-from-sheet.sql from the vendor spreadsheet
+ * Builds migrations/03-syk-ec-gifts-catalog-from-sheet.sql from the vendor spreadsheet
  * and /public/images/{SKU}_{ColorSlug}.jpg files.
  *
  * Skips red-highlighted rows (problem products). Re-run when the sheet or art updates.
@@ -200,11 +200,11 @@ const out = `-- Real Stryker Premium Gifts catalog from spreadsheet + public/ima
 -- Apparel 2XL/3XL/4XL use +$2/+$4/+$5 upcharges.
 
 -- Hide anything not on the current keep list (placeholders, red rows, old SKU renames).
-UPDATE syk_gifts_products
+UPDATE syk_ec_gifts_products
 SET active = false
 WHERE sku NOT IN (${keepListSql});
 
-INSERT INTO syk_gifts_products (
+INSERT INTO syk_ec_gifts_products (
   name, description, sku, item_number, price, price_by_size, image_url,
   available_sizes, size_chart_url, available_colors, sort_order, active
 ) VALUES
@@ -223,7 +223,7 @@ ON CONFLICT (sku) DO UPDATE SET
   active = EXCLUDED.active;
 `
 
-const outPath = path.join(root, 'migrations', '03-syk-gifts-catalog-from-sheet.sql')
+const outPath = path.join(root, 'migrations', '03-syk-ec-gifts-catalog-from-sheet.sql')
 fs.writeFileSync(outPath, out, 'utf8')
 
 const withArt = keepSkus.filter((sku) => colorMap.has(sku)).length

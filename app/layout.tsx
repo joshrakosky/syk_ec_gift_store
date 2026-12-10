@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Stryker Gift Store',
-  description: 'Stryker gift selection and shipping collection',
+  title: 'Stryker Emergency Care Gift Store',
+  description: 'Stryker Emergency Care gift selection and shipping collection',
 }
 
 // Mobile-first viewport so the store scales correctly on phones.

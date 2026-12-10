@@ -4,11 +4,11 @@
 -- Apparel 2XL/3XL/4XL use +$2/+$4/+$5 upcharges.
 
 -- Hide anything not on the current keep list (placeholders, red rows, old SKU renames).
-UPDATE syk_gifts_products
+UPDATE syk_ec_gifts_products
 SET active = false
 WHERE sku NOT IN ('SYK-PR-BRMTDT35L1', 'SYK-PR-BRMTDT25', 'SYK-PR-HYDRDB21', 'SYK-PR-HFMW305', 'SYK-PR-YETI2DB18L1', 'SYK-PR-YETI2DT20SK', 'SYK-PR-YETIDT20', 'SYK-PR-YETI2DB26L1', 'SYK-PR-YETIDM20L1', 'SYK-PR-RTIC318', 'SYK-PR-RTICB71', 'SYK-PR-420021', 'SYK-PR-107013', 'SYK-PR-107079', 'SYK-PR-140032', 'SYK-PR-103364', 'SYK-PR-719742', 'SYK-PR-719556', 'SYK-PR-200949RCH', 'SYK-AP-NF0A8EZK', 'SYK-AP-NF0A52S6', 'SYK-AP-91023', 'SYK-AP-413007', 'SYK-AP-95003', 'SYK-AP-EB905', 'SYK-AP-MMB800', 'SYK-AP-BB18882', 'SYK-AP-NF0A8EZN', 'SYK-AP-EB801', 'SYK-AP-BG516', 'SYK-AP-BG435', 'SYK-AP-108111', 'SYK-AP-795088', 'SYK-AP-108112', 'SYK-AP-108037', 'SYK-AP-OG761', 'SYK-AP-LOG761', 'SYK-AP-MM7104', 'SYK-AP-MM7105', 'SYK-AP-EB546', 'SYK-AP-EB547', 'SYK-AP-EB558', 'SYK-AP-CT102208', 'SYK-AP-CT104314', 'SYK-AP-EB550', 'SYK-AP-EB551', 'SYK-AP-EB559', 'SYK-AP-NF0A3LH4', 'SYK-AP-NF0A88D4', 'SYK-AP-NF0A3LH5', 'SYK-AP-EB500', 'SYK-AP-EB501', 'SYK-AP-NF0A88D5', 'SYK-AP-74241', 'SYK-AP-71261', 'SYK-AP-71262', 'SYK-AP-74085');
 
-INSERT INTO syk_gifts_products (
+INSERT INTO syk_ec_gifts_products (
   name, description, sku, item_number, price, price_by_size, image_url,
   available_sizes, size_chart_url, available_colors, sort_order, active
 ) VALUES
