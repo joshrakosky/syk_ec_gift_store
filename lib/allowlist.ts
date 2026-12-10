@@ -9,7 +9,8 @@ export interface AllowlistEntry {
 }
 
 export const ALLOWLIST: AllowlistEntry[] = [
-  // Internal test access — keep until the real EC roster lands
+  { name: 'Jessica Martinez', email: 'jessica.martinez@stryker.com', location: '' },
+  // Internal test access
   { name: 'Josh Rakosky', email: 'josh.rakosky@proforma.com', location: 'Test' },
 ]
 
