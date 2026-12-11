@@ -21,7 +21,7 @@ Login (email allowlist) → Instructions → Products → Shipping → Review �
    - `migrations/05-deactivate-syk-pr-805308.sql`
    - `migrations/06-deactivate-over-100.sql`
 4. `npm run dev` → http://localhost:3000
-5. Test with `josh.rakosky@proforma.com` (only allowlisted user until the EC roster is added)
+5. Test with `josh.rakosky@proforma.com` (official EC roster lives in `lib/allowlist.ts`)
 
 ## Tables
 

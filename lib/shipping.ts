@@ -2,14 +2,8 @@
 
 export const DEFAULT_SHIPPING_COUNTRY = 'USA'
 
-/** Countries represented by the invite list (plus common neighbors if needed). */
-export const SHIPPING_COUNTRIES = [
-  'USA',
-  'Germany',
-  'Netherlands',
-  'United Kingdom',
-  'Ireland',
-] as const
+/** Countries from the official EC invite sheet (sykec_users.xlsx). */
+export const SHIPPING_COUNTRIES = ['USA', 'France', 'Germany', 'Spain'] as const
 
 export type ShippingCountry = (typeof SHIPPING_COUNTRIES)[number]
 

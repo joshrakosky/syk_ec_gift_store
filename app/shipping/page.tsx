@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import ExportOrdersButton from '@/components/ExportOrdersButton'
 import HelpIcon from '@/components/HelpIcon'
+import { getAllowlistEntry } from '@/lib/allowlist'
 import {
   DEFAULT_SHIPPING_COUNTRY,
   SHIPPING_COUNTRIES,
@@ -52,11 +53,18 @@ export default function ShippingPage() {
 
     const saved = getShipping()
     const loginEmail = getUserEmail() || ''
+    // Prefill country from the invite sheet when it matches a ship-to option.
+    const sheetCountry = loginEmail ? getAllowlistEntry(loginEmail)?.location || '' : ''
+    const prefillCountry =
+      saved?.country ||
+      ((SHIPPING_COUNTRIES as readonly string[]).includes(sheetCountry)
+        ? sheetCountry
+        : DEFAULT_SHIPPING_COUNTRY)
     setFormData({
       ...EMPTY_FORM,
       ...(saved || {}),
       email: saved?.email || loginEmail,
-      country: saved?.country || DEFAULT_SHIPPING_COUNTRY,
+      country: prefillCountry,
       addressType: saved?.addressType || 'home',
     })
     setReady(true)
