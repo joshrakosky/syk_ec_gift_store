@@ -17,6 +17,7 @@ export const ALLOWLIST: AllowlistEntry[] = [
   { name: 'Ethan Bond', email: 'ethan.bond@stryker.com', location: 'USA' },
   { name: 'Courtney Brown', email: 'courtney.brown1@stryker.com', location: 'USA' },
   { name: 'Matthew Buffington', email: 'matthew.buffington@stryker.com', location: 'USA' },
+  { name: 'Matthew Colburn', email: 'matthew.colburn@stryker.com', location: 'USA' },
   { name: 'Manuella De Carvalho', email: 'manuella.decarvalho@stryker.com', location: 'USA' },
   { name: 'Jil Cruz', email: 'jil.a.cruz@stryker.com', location: 'USA' },
   { name: 'Matthew Deiss', email: 'matthew.deiss@stryker.com', location: 'USA' },
